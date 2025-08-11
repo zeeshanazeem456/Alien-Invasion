@@ -7,7 +7,7 @@ class Ship:
         self.screen_rect = ai_game.screen.get_rect()
         self.settings = ai_game.settings
         #Load the ship image and get it's rect
-        self.image = pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Voidstalker\PlayerRed_Frame_01_png_processed.png")
+        self.image = pygame.image.load("Assets\Voidstalker\PlayerRed_Frame_01_png_processed.png")
         self.rect = self.image.get_rect()
         self.rect.midbottom = self.screen_rect.midbottom
 
@@ -19,13 +19,13 @@ class Ship:
 
     def update(self):
         if self.moving_left == False and self.moving_right == False:
-            self.image = pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Voidstalker\PlayerRed_Frame_01_png_processed.png")
+            self.image = pygame.image.load("Assets\Voidstalker\PlayerRed_Frame_01_png_processed.png")
         if self.moving_right == True and self.rect.right < self.screen_rect.right:
             self.x += self.settings.ship_speed
-            self.image = pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Voidstalker\slideRight.png")
+            self.image = pygame.image.load("Assets\Voidstalker\slideRight.png")
         elif self.moving_left == True and self.rect.left > 0:
             self.x -= self.settings.ship_speed
-            self.image = pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Voidstalker\PlayerRed_Frame_03_png_processed.png")
+            self.image = pygame.image.load("Assets\Voidstalker\PlayerRed_Frame_03_png_processed.png")
         self.rect.x = self.x
 
     def blitme(self):

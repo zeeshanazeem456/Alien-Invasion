@@ -12,17 +12,17 @@ class Alien(Sprite):
 
         #Loading the Alien texture(Frames) and setting it's values
         self.Frames = [
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\1.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\2.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\3.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\4.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\5.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\6.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\7.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\8.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\9.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\10.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\alien\11.png"),
+            pygame.image.load("Assets/alien/1.png"),
+            pygame.image.load("Assets/alien/2.png"),
+            pygame.image.load("Assets/alien/3.png"),
+            pygame.image.load("Assets/alien/4.png"),
+            pygame.image.load("Assets/alien/5.png"),
+            pygame.image.load("Assets/alien/6.png"),
+            pygame.image.load("Assets/alien/7.png"),
+            pygame.image.load("Assets/alien/8.png"),
+            pygame.image.load("Assets/alien/9.png"),
+            pygame.image.load("Assets/alien/10.png"),
+            pygame.image.load("Assets/alien/11.png"),
         ]
 
         #Generate random number of frames for different aliens

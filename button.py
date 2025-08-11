@@ -8,7 +8,7 @@ class button:
 
         #setting up the properties of the button
         self.width,self.height = 200,50
-        self.button_color = (0,255,0)
+        self.button_color = (94, 24, 146)
         self.text_color = (255,255,255)
         self.font = pygame.font.SysFont(None,48)
         #build button rect object and center it

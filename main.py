@@ -7,6 +7,8 @@ from Bullet import Bullet
 from alien import Alien
 from game_stats import GameStats
 from button import button
+from Menu import MainMenu
+from scoreboard import Scoreboard
 
 class AlienInvasion:
     """This class manages game assets and behaviour."""
@@ -17,6 +19,9 @@ class AlienInvasion:
         self.bullets = pygame.sprite.Group()
         self.settings = Settings()
         self.screen = pygame.display.set_mode((self.settings.screen_width,self.settings.screen_height))
+        self.menu = MainMenu(self.screen)
+        self.menu.run()
+        self.scorebaord = Scoreboard(self)
         #Making an instance for the game statistics
         self.stats = GameStats(self)
         #For Ship
@@ -27,14 +32,24 @@ class AlienInvasion:
         pygame.display.set_caption("Alien Invasion")
         #Create Play button
         self.play_button = button(self,"Play")
-        #To add background Image
-        self.background = pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Background.jpg")
+        #To add background Image 
+        self.background = pygame.image.load("Assets/bg_4.jpg")
         self.background = pygame.transform.scale(self.background, (900, 600))
         #For number of Bullets fired
         self.num_of_bullets_fired = 0
+        self.missile_sound = pygame.mixer.Sound("Assets/sound/missile.mp3")
+        self.Theme_sound = pygame.mixer.Sound("Assets/sound/Theme.mp3")
+        self.Theme_sound.set_volume(0.4)
+        self.missile_sound.set_volume(0.3)
+        self.bg_y = 0
+        self.alien_sound = pygame.mixer.Sound("Assets/sound/dead_1.mp3")
+        self.alien_sound.set_volume(1.5)
+        self.alien_sound.set_volume(0.3)
+        self.hit_sound = pygame.mixer.Sound("Assets/sound/hit.wav")
 
     def run_game(self):  
         '''Starting the game loop''' 
+        self.Theme_sound.play()
         while True:
             #To load keys and mouse events
             self._check_events()
@@ -51,7 +66,11 @@ class AlienInvasion:
         #Respon to keypresses and mouse events
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                pygame.quit()
                 sys.exit()
+            if (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
+                 pygame.quit()
+                 sys.exit()
             elif event.type == pygame.KEYDOWN:
                     self._check_keydown_events(event)
             elif event.type ==pygame.KEYUP:
@@ -65,7 +84,10 @@ class AlienInvasion:
          button_clicked = self.play_button.rect.collidepoint(mouse_pos)
          if button_clicked and not self.stats.game_active:
               self.stats.game_active = True
+              self.Theme_sound.play()
               self.stats.reset_stats()
+              self.scorebaord.prep_score()
+              self.settings._initial_settings()
               #reset bullets and aliens
               self.aliens.empty()
               self.bullets.empty()
@@ -86,6 +108,7 @@ class AlienInvasion:
         elif event.key == pygame.K_q:
              sys.exit()
         elif event.key == pygame.K_SPACE: 
+             self.missile_sound.play()
              self.num_of_bullets_fired += 1
              self._fire_bullet()
 
@@ -109,13 +132,21 @@ class AlienInvasion:
      
     def check_collision_between_bullet_and_alien(self):
            collisions = pygame.sprite.groupcollide(self.bullets,self.aliens,True,True)
+           if collisions:
+                self.alien_sound.play()
+                self.scorebaord.increase_points(self.settings.alien_points)
+                self.scorebaord.prep_score()
            if not self.aliens:
                self.bullets.empty()
                self._create_fleet()
+               print("Difficulty Increased!")
+               self.settings.increase_Difficulty()
+               self.settings.bullets_allowed += 25
 
     def _ship_hit(self):
          """The respond to alien-ship collision"""
-         if self.stats.ships_left > 0:        
+         if self.stats.ships_left > 0:    
+                self.hit_sound.play()    
                 #decrease the number of ships left
                 self.stats.ships_left -= 1
                 #get rid of remaining aliens and ship
@@ -125,11 +156,13 @@ class AlienInvasion:
                 self._create_fleet()
                 self.ship._center_ship()
                 #pause
+                self.settings.bullets_allowed += 20
                 sleep(0.5)
          else:
               self.stats.game_active = False
               pygame.mouse.set_visible(True)
               self.num_of_bullets_fired = 0
+              self.menu.update_leaderboard(self.menu.get_name(),self.scorebaord.stats.score)
               
 
     def check_alien_bottom(self):
@@ -149,7 +182,8 @@ class AlienInvasion:
          #Checks collision between alien and ship
          if pygame.sprite.spritecollideany(self.ship,self.aliens):
               self._ship_hit()
-
+ 
+ 
     def _create_fleet(self):
          """To create a fleet of aliens"""
          #Make an alien
@@ -180,7 +214,7 @@ class AlienInvasion:
          alien.x = alien_width + 2 * alien_width * alien_number
          alien.rect.x = alien.x
          #To place the aliens in the space with a gap of alien's height
-         alien.rect.y = alien_height + 2 *alien_height * row_number
+         alien.rect.y = -(self.settings._alien_starting_position) + alien_height + 2 *alien_height * row_number
          #add alien to the group
          self.aliens.add(alien)
 
@@ -206,14 +240,24 @@ class AlienInvasion:
              self.ship.moving_right = False
     
     def _update_screen(self):
-        self.screen.blit(self.background, (0, 0))
+          # Scroll the background
+        self.bg_y += 1  # Adjust scroll speed (e.g. 1 pixel per frame)
+        if self.bg_y >= self.background.get_height():
+          self.bg_y = 0
+        self.screen.blit(self.background, (0, self.bg_y))
+        self.screen.blit(self.background, (0, self.bg_y - self.background.get_height()))
         for bullet in self.bullets.sprites():
              bullet.draw_bullet()
         self.ship.blitme()
         self.aliens.draw(self.screen)
+        self.scorebaord.show_score()
         #Draw the play button only if the game is inactive
         if not self.stats.game_active:
+             self.screen.blit(self.background, (0, self.bg_y))
+             self.screen.blit(self.background, (0, self.bg_y - self.background.get_height()))
              self.play_button.draw_button()
+             self.scorebaord.reset_score()
+             self.Theme_sound.stop()
         pygame.display.flip()
 
 if __name__ == '__main__':

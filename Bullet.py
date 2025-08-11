@@ -10,10 +10,10 @@ class Bullet(Sprite):
         self.settings = ai_game.settings  # Get settings for bullet speed/size
         self.ship = ai_game.ship  # Access the ship to get the initial position
         self.frames = [
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Bullets\1.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Bullets\2.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Bullets\3.png"),
-            pygame.image.load(r"C:\Users\4STAR\Downloads\Zeeshan's Stuff\Alien_Invasion\Assets\Bullets\4.png")
+            pygame.image.load("Assets/Bullets/1.png"),
+            pygame.image.load("Assets/Bullets/2.png"),
+            pygame.image.load("Assets/Bullets/3.png"),
+            pygame.image.load("Assets/Bullets/4.png")
         ]
         
         # Resize the frames if needed
